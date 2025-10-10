@@ -19,7 +19,7 @@ while running:
             running = False
     
    
-    screen.fill((0, 0, 0))
+    screen.fill((30, 30, 30))
     
    
     py.display.flip()
