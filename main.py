@@ -33,8 +33,7 @@ while running:
         py.display.flip()
         py.display.update()
 
-        py.draw.circle(screen, (255, 255, 255), (circle_x, circle_y), circle_radius)
-        py.draw.rect(screen, (255, 255, 255), paddle)
+
 
         
         key = py.key.get_pressed()
@@ -48,9 +47,14 @@ while running:
         if circle_x <= circle_radius or circle_x >= width - circle_radius:
             circle_speed_x *= -1
        
+        py.draw.circle(screen, (255, 255, 255), (circle_x, circle_y), circle_radius)
+        py.draw.rect(screen, (255, 255, 255), paddle)
         
+
+
+
+
         
-      
         clock.tick(60)
     
         key = py.key.get_pressed()
