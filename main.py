@@ -39,19 +39,12 @@ while running:
     if Gamestate == "waiting":
 
         screen.fill((30, 30, 30))
-        
-        # Draw paddle and ball in waiting state
-        py.draw.circle(screen, (255, 255, 255), (circle_x, circle_y), circle_radius)
-        py.draw.rect(screen, (255, 255, 255), paddle)
-        
-        # Draw instructions
-        draw_text("Press SPACE to Start", py.font.SysFont(None, 50), (255, 255, 255), screen, 250, 200)
     
         py.display.flip()
         py.display.update()
         
         key = py.key.get_pressed()
-        if key[py.K_SPACE]:
+        if key[py.K_k]:
             print("space pressed")
             Gamestate = "playing"
     
@@ -84,7 +77,7 @@ while running:
             draw_text("Press Space to Restart", py.font.SysFont(None, 75), (255, 255, 255), screen, 300,300)
             
             sub_state = "gameover"
-            if sub_state == "gameover":
+            while sub_state == "gameover":
                 key = py.key.get_pressed()    
                 if key[py.K_SPACE]:
                     sub_state = "playing"
