@@ -60,7 +60,7 @@ while running:
             if circle_y <= circle_radius or circle_y >= height - circle_radius:
                 circle_speed_y *= -1
 
-            if paddle.colliderect(py.Rect(circle_x - circle_radius, circle_y - circle_radius,         circle_radius * 2, circle_radius * 2)):
+            if paddle.colliderect(py.Rect(circle_x - circle_radius, circle_y - circle_radius, circle_radius * 2, circle_radius * 2)):
                 circle_speed_y *= -1
 
         if circle_y >= 560:
