@@ -48,6 +48,30 @@ while running:
             print("space pressed")
             Gamestate = "playing"
     
+    if Gamestate == "gameover":
+        screen.fill((30, 30, 30))
+        
+        # Draw game over message
+        draw_text("Game Over!", py.font.SysFont(None, 75), (255, 100, 100), screen, 280, 250)
+        draw_text("Press SPACE to Restart", py.font.SysFont(None, 50), (255, 255, 255), screen, 200, 350)
+        
+        py.display.flip()
+        
+        key = py.key.get_pressed()
+        if key[py.K_SPACE]:
+            print("restarting game")
+            # Reset ball position
+            circle_y = 300
+            circle_x = 400
+            circle_speed_x = 5
+            circle_speed_y = 5
+            
+            # Reset paddle position
+            paddle.x = 300
+            paddle.y = 540
+            
+            Gamestate = "waiting"
+    
     if Gamestate == "playing":
         screen.fill((30, 30, 30))
         if ball_physics:
@@ -65,25 +89,7 @@ while running:
 
         if circle_y >= 560:
             print("game over")
-            circle_y = 300
-            circle_x = 400
-            
-            paddle_x = 300
-            paddle_y = 540
-
-            ball_physics = False
-            draw_text("Game Over", py.font.SysFont(None, 75), (255, 255, 255), screen, 300,300)
-            wait(5000)
-            draw_text("Press Space to Restart", py.font.SysFont(None, 75), (255, 255, 255), screen, 300,300)
-            
-            sub_state = "gameover"
-            while sub_state == "gameover":
-                key = py.key.get_pressed()    
-                if key[py.K_SPACE]:
-                    sub_state = "playing"
-                    ball_physics = True
-                    print("space pressed")
-                    break
+            Gamestate = "gameover"
        
         py.draw.circle(screen, (255, 255, 255), (circle_x, circle_y), circle_radius)
         py.draw.rect(screen, (255, 255, 255), paddle)
