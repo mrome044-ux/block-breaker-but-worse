@@ -51,7 +51,7 @@ while running:
     if Gamestate == "gameover":
         screen.fill((30, 30, 30))
         
-        # Draw game over message
+        
         draw_text("Game Over!", py.font.SysFont(None, 75), (255, 100, 100), screen, 280, 250)
         draw_text("Press SPACE to Restart", py.font.SysFont(None, 50), (255, 255, 255), screen, 200, 350)
         
@@ -60,13 +60,13 @@ while running:
         key = py.key.get_pressed()
         if key[py.K_SPACE]:
             print("restarting game")
-            # Reset ball position
+            
             circle_y = 300
             circle_x = 400
             circle_speed_x = 5
             circle_speed_y = 5
             
-            # Reset paddle position
+            
             paddle.x = 300
             paddle.y = 540
             
