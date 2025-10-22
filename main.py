@@ -69,9 +69,22 @@ while running:
             
             paddle.x = 300
             paddle.y = 540
+
+            screen.blit(screen, (0, 0))
             
-            Gamestate = "waiting"
-    
+            draw_text("starting game in 3", py.font.SysFont(None, 50), (255, 255, 255), screen, 200, 350)
+            py.display.flip()
+            wait(1000)
+            draw_text("starting game in 2", py.font.SysFont(None, 50), (255, 255, 255), screen, 200, 350)
+            py.display.flip()
+            wait(1000)
+            draw_text("starting game in 1", py.font.SysFont(None, 50), (255, 255, 255), screen, 200, 350)
+            py.display.flip()
+            wait(1000)
+            py.display.flip()
+            
+            Gamestate = "playing"
+            
     if Gamestate == "playing":
         screen.fill((30, 30, 30))
         if ball_physics:
