@@ -10,7 +10,6 @@ width, height = 800, 600
 screen = py.display.set_mode((width, height))
 py.display.set_caption("block breaker")
 
-py.Cursor = py.cursors.ball
 
 paddle = py.Rect(300, 540, 180, 20)
 
