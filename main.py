@@ -37,19 +37,20 @@ def draw_text(text, font, color, surface, x, y):
 def create_bricks():
     bricks = []
     for brick in range(10):
-        bricks.append(py.Rect(100 * brick + 50, 100, 80, 30))
-    for bir in bricks:
-        py.draw.rect(screen, colors[random.randint(1,5)], bir)
+        bricks.append(py.Rect(90 * brick + 50, 100, 80, 30))
+    for brick in bricks:
+        color = colors[random.randint(0,2)]
+        py.draw.rect(screen, color, brick)
         
 
-colors = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 0), (255, 0, 255)]
+colors = [(222, 219, 65, 0.8), (222, 65, 65, 0.8), (61, 38, 230, 0.8)]
 
 
 
 while running:
 
    
-    if Gamestate == "waiting":
+    if Gamestate == "waiting":  
         
         screen.fill((30, 30, 30))
 
@@ -92,7 +93,11 @@ while running:
             
     if Gamestate == "playing":
         screen.fill((30, 30, 30))
+        once = 1
 
+        if once == 1:
+            create_bricks()
+            once = 0
         
         if ball_physics:
             circle_x += circle_speed_x
