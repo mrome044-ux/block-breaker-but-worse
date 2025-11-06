@@ -37,10 +37,6 @@ def draw_text(text, font, color, surface, x, y):
     #bricks = []
     #for brick in range]]
         
-lives = 3
-circle_life_radius1 = 8
-circle_life_radius2 = 8
-circle_life_radius3 = 8
 
 
 
@@ -51,14 +47,6 @@ while running:
         
         screen.fill((30, 30, 30))
 
-        circle_life_radius1 = 8
-        circle_life_radius2 = 8
-        circle_life_radius3 = 8
-        
-        
-        py.draw.circle(screen, (255, 255, 255), (15, 15), circle_life_radius1)
-        py.draw.circle(screen, (255, 255, 255), (35, 15), circle_life_radius2)
-        py.draw.circle(screen, (255, 255, 255), (55, 15), circle_life_radius3)
         
         py.draw.circle(screen, (255, 255, 255), (circle_x, circle_y), circle_radius)
         py.draw.rect(screen, (255, 255, 255), paddle)
@@ -76,10 +64,6 @@ while running:
     
     if Gamestate == "gameover":
         screen.fill((30, 30, 30))
-
-        py.draw.circle(screen, (255, 255, 255), (15, 15), circle_life_radius1)
-        py.draw.circle(screen, (255, 255, 255), (35, 15), circle_life_radius2)
-        py.draw.circle(screen, (255, 255, 255), (55, 15), circle_life_radius3)
         
         draw_text("Game Over!", py.font.SysFont(None, 75), (255, 100, 100), screen, 280, 250)
         draw_text("Press SPACE to Restart", py.font.SysFont(None, 50), (255, 255, 255), screen, 235, 350)
@@ -99,34 +83,10 @@ while running:
             paddle.x = 300
             paddle.y = 540
 
-
-            lives -= 1
-            if lives == 2:
-                circle_life_radius3 = 0
-            if lives == 1:
-                circle_life_radius2 = 0
-            if lives == 0:   
-                circle_life_radius1 = 0
-                Gamestate = "restart"
-
-
-
-    if Gamestate == "restart":
-        screen.fill((30, 30, 30))   
-        draw_text("You ran out of lives!", py.font.SysFont(None, 75), (255, 100, 100), screen, 280, 250)
-        draw_text("Press SPACE to Restart", py.font.SysFont(None, 50), (255, 255, 255), screen, 235, 350)
-        start_key = py.key.get_pressed()
-        
-        if start_key[py.K_SPACE]:
-            Gamestate = "waiting"
-            lives = 3
             
     if Gamestate == "playing":
         screen.fill((30, 30, 30))
 
-        py.draw.circle(screen, (255, 255, 255), (15, 15), circle_life_radius1)
-        py.draw.circle(screen, (255, 255, 255), (35, 15), circle_life_radius2)
-        py.draw.circle(screen, (255, 255, 255), (55, 15), circle_life_radius3)
         
         if ball_physics:
             circle_x += circle_speed_x
