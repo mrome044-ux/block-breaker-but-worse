@@ -2,6 +2,7 @@ import pygame as py
 import sys
 from pygame.cursors import ball
 from pygame.event import wait
+import random
 
 py.init()
 
@@ -33,10 +34,15 @@ def draw_text(text, font, color, surface, x, y):
     text_rect.topleft = (x, y)
     surface.blit(text_obj, text_rect)
 
-#def create_bricks():
-    #bricks = []
-    #for brick in range]]
+def create_bricks():
+    bricks = []
+    for brick in range(10):
+        bricks.append(py.Rect(100 * brick + 50, 100, 80, 30))
+    for bir in bricks:
+        py.draw.rect(screen, colors[random.randint(1,5)], bir)
         
+
+colors = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 0), (255, 0, 255)]
 
 
 
